@@ -1,0 +1,229 @@
+name: Solar air conditioner
+products:
+  - id: auqkf0esefwlk9vj
+    manufacturer: Solar ACDC
+    model: Ducted AC/DC hybrid
+entities:
+  - entity: climate
+    translation_key: aircon_extra
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            constraint: mode
+            conditions:
+              - dps_val: Auto
+                value: heat_cool
+              - dps_val: Cold
+                value: cool
+              - dps_val: Hot
+                value: heat
+              - dps_val: Wind
+                value: fan_only
+              - dps_val: Dry
+                value: dry
+      - id: 2
+        type: integer
+        name: temperature
+        range:
+          min: 16
+          max: 32
+        mapping:
+          - constraint: temperature_unit
+            conditions:
+              - dps_val: f
+                value_redirect: temp_set_f
+                range:
+                  min: 61
+                  max: 90
+      - id: 3
+        type: integer
+        name: current_temperature
+        mapping:
+          - constraint: temperature_unit
+            conditions:
+              - dps_val: f
+                value_redirect: temp_current_f
+      - id: 4
+        type: string
+        name: mode
+        hidden: true
+      - id: 5
+        type: string
+        name: fan_mode
+        mapping:
+          - dps_val: Auto
+            value: auto
+          - dps_val: Low
+            value: low
+          - dps_val: Mid
+            value: medium
+          - dps_val: High
+            value: high
+          - dps_val: Turbo
+            value: strong
+      - id: 6
+        type: string
+        name: hvac_action
+        optional: true
+        mapping:
+          - dps_val: "OFF"
+            value: "off"
+          - dps_val: cooling
+            value: cooling
+          - dps_val: heating
+            value: heating
+          - dps_val: fan
+            value: fan
+          - dps_val: drying
+            value: drying
+      - id: 19
+        type: string
+        name: temperature_unit
+        optional: true
+        mapping:
+          - dps_val: c
+            value: C
+          - dps_val: f
+            value: F
+      - id: 23
+        type: integer
+        name: temp_current_f
+        optional: true
+        hidden: true
+      - id: 24
+        type: integer
+        name: temp_set_f
+        optional: true
+        hidden: true
+        range:
+          min: 61
+          max: 90
+  - entity: switch
+    name: Electric heating
+    icon: "mdi:heating-coil"
+    category: config
+    dps:
+      - id: 12
+        type: boolean
+        name: switch
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 14
+        type: boolean
+        name: lock
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    dps:
+      - id: 19
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: c
+            value: celsius
+          - dps_val: f
+            value: fahrenheit
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 22
+        type: bitfield
+        name: sensor
+        optional: true
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 22
+        type: bitfield
+        name: fault_code
+        optional: true
+  - entity: sensor
+    class: power
+    translation_key: power_x
+    translation_placeholders:
+      x: "PV"
+    dps:
+      - id: 104
+        type: integer
+        name: sensor
+        unit: W
+        class: measurement
+  - entity: sensor
+    class: power
+    translation_key: power_x
+    translation_placeholders:
+      x: "grid"
+    dps:
+      - id: 119
+        type: integer
+        name: sensor
+        unit: W
+        class: measurement
+  - entity: sensor
+    name: Energy saved
+    class: energy
+    category: diagnostic
+    dps:
+      - id: 105
+        type: integer
+        name: sensor
+        unit: Wh
+        class: total_increasing
+  - entity: sensor
+    class: energy
+    dps:
+      - id: 108
+        type: integer
+        name: sensor
+        unit: Wh
+        class: total_increasing
+  - entity: switch
+    name: Grid limit
+    icon: "mdi:flash-alert"
+    category: config
+    dps:
+      - id: 109
+        type: boolean
+        name: switch
+  - entity: select
+    name: Grid limit level
+    icon: "mdi:flash"
+    category: config
+    dps:
+      - id: 110
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: min
+            value: Minimum
+          - dps_val: "50"
+            value: "50%"
+          - dps_val: "75"
+            value: "75%"
+  - entity: lock
+    name: Grid limit lock
+    category: config
+    dps:
+      - id: 118
+        type: boolean
+        name: lock
+        optional: true
+  - entity: switch
+    name: Power-loss memory
+    icon: "mdi:restore"
+    category: config
+    dps:
+      - id: 111
+        type: boolean
+        name: switch
