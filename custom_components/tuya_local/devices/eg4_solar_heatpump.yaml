@@ -3,6 +3,8 @@ products:
   - id: gpjca2vt
     manufacturer: EG4
     model: DWA4-ACDC1-12K
+  - id: ja5q4clh
+    model: Solar AC-2.4G
 
 entities:
   - entity: climate
@@ -25,6 +27,8 @@ entities:
                 value: heat
               - dps_val: wind
                 value: fan_only
+              - dps_val: dry
+                value: dry
 
       - id: 2
         type: integer
@@ -102,6 +106,8 @@ entities:
             value: heating
           - dps_val: ventilation
             value: fan
+          - dps_val: drying
+            value: drying
 
       - id: 23
         type: string
@@ -111,6 +117,8 @@ entities:
             value: auto
           - dps_val: low
             value: low
+          - dps_val: mid
+            value: medium
           - dps_val: high
             value: high
           - dps_val: strong
@@ -127,23 +135,12 @@ entities:
 
       - id: 104
         type: boolean
-        name: unknown_104
-
-      - id: 106
-        type: integer
-        name: unknown_106
-
-      - id: 107
-        type: integer
-        name: unknown_107
-
-      - id: 108
-        type: integer
-        name: unknown_108
-
-      - id: 109
-        type: integer
-        name: unknown_109
+        name: swing_horizontal_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: "on"
 
       - id: 119
         type: integer
@@ -238,3 +235,119 @@ entities:
       - id: 112
         type: boolean
         name: switch
+
+  - entity: sensor
+    class: power
+    translation_key: power_x
+    translation_placeholders:
+      x: "PV"
+    dps:
+      - id: 106
+        type: integer
+        name: sensor
+        unit: W
+        class: measurement
+
+  - entity: sensor
+    name: Energy saved
+    class: energy
+    category: diagnostic
+    dps:
+      - id: 107
+        type: integer
+        name: sensor
+        unit: Wh
+        class: total_increasing
+
+  - entity: sensor
+    name: Solar share
+    icon: "mdi:solar-power"
+    category: diagnostic
+    dps:
+      - id: 108
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+
+  - entity: sensor
+    name: Grid share
+    icon: "mdi:transmission-tower"
+    category: diagnostic
+    dps:
+      - id: 109
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+
+  - entity: switch
+    name: Down airflow
+    icon: "mdi:arrow-down-bold"
+    category: config
+    dps:
+      - id: 113
+        type: boolean
+        name: switch
+        optional: true
+
+  - entity: binary_sensor
+    name: Compressor limited
+    icon: "mdi:engine"
+    category: diagnostic
+    dps:
+      - id: 114
+        type: bitfield
+        name: sensor
+        optional: true
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 114
+        type: bitfield
+        name: status_code
+        optional: true
+
+  - entity: switch
+    name: Power-loss memory
+    icon: "mdi:restore"
+    category: config
+    dps:
+      - id: 115
+        type: boolean
+        name: switch
+        optional: true
+
+  - entity: switch
+    name: Mute
+    icon: "mdi:volume-off"
+    category: config
+    dps:
+      - id: 116
+        type: boolean
+        name: switch
+        optional: true
+
+  - entity: binary_sensor
+    name: Filter cleaning
+    icon: "mdi:air-filter"
+    category: diagnostic
+    dps:
+      - id: 117
+        type: boolean
+        name: sensor
+        optional: true
+
+  - entity: number
+    translation_key: timer
+    category: config
+    dps:
+      - id: 118
+        type: integer
+        name: value
+        optional: true
+        unit: min
+        range:
+          min: 0
+          max: 1440
